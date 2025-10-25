@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helloapi-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: helloapi
+  template:
+    metadata:
+      labels:
+        app: helloapi
+    spec:
+      containers:
+        - name: helloapi
+          image: magnificent/helloapi:latest
+          ports:
+            - containerPort: 8080
